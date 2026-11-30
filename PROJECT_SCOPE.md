@@ -14,6 +14,10 @@ While the player stays near the sign, E advances one page or closes the box afte
 
 In `mapa.tscn`, select `InteractionMessage` to tune **Box Layout** (minimum/maximum width, height, bottom margin) and **Typography** (font, size, word spacing). **Editor Preview → Show Preview** displays sample text in the 2D editor only. The box widens before wrapping; if an authored page is too long for the available space, E reveals the remaining lines before moving to the next page.
 
+The front door of `house` in `mapa.tscn` leads to `interior.tscn` when the player walks forward (W) at the threshold. Inside, walk down (S) into the south-wall doorway to return to `mapa.tscn`; no reverse step or action key is needed. A door's local -Z points through the wall, and its narrow trigger straddles the walkable face. Set `Destination Scene` and `Destination Arrival` on each door. The latter names a scene-unique Marker3D under the receiving door (`InteriorArrival` or `HouseArrival`). Put the marker just clear of the threshold: the player appears there facing from the door toward the marker before the fade reveals the scene.
+
+Doors use `SceneTransition.travel_to(destination)` to fade to black before swapping scenes and reveal the destination afterward. Edit **Transition Duration** on the root of `ui/scene_transition.tscn` to set the total fade time (default 0.5 seconds; 0 disables the fade).
+
 ## Proposed next milestone — the first NPC interaction
 
 Give the player one character they can approach and talk to. A single test NPC and one line of text are enough to test the interaction in a playable scene.

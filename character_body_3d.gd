@@ -9,6 +9,7 @@ const INTERACTION_REACH = 1.4
 @export_range(1.5, 10.0, 0.1, "or_greater") var dialogue_exit_distance: float = 2.0
 
 var _dialogue_source: WeakRef
+var _entry_input: Vector2 = Vector2.ZERO
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
 @onready var body_shape: CollisionShape3D = $CollisionShape3D
@@ -23,9 +24,13 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var direction: Vector2 = Input.get_vector(
-		"move_left", "move_right", "move_forward", "move_back"
-	)
+	var direction: Vector2 = _movement_input()
+	# A key carried through the fade is not a new movement request.
+	if _entry_input != Vector2.ZERO:
+		if direction.is_equal_approx(_entry_input):
+			direction = Vector2.ZERO
+		else:
+			_entry_input = Vector2.ZERO
 
 	velocity.x = direction.x * SPEED
 	velocity.z = direction.y * SPEED
@@ -79,20 +84,42 @@ func _try_interact() -> void:
 		target.call(&"interact", self)
 
 
-func _update_animation(direction: Vector2) -> void:
-	var clip: StringName = idle_clip
+func arrive_at_door(marker: Marker3D) -> void:
+	var door: Node3D = marker.get_parent_node_3d()
+	var outward: Vector3 = marker.global_position - door.global_position
+	global_position = marker.global_position
+	reset_physics_interpolation()
+	velocity = Vector3.ZERO
+	direcao_anterior = Vector2.ZERO
+	_entry_input = _movement_input()
+	# Use the dominant world axis, even when the doorway's parent is rotated.
+	if absf(outward.x) > absf(outward.z):
+		_face_direction(Vector2(signf(outward.x), 0.0))
+	else:
+		_face_direction(Vector2(0.0, signf(outward.z)))
+	sprite.play(idle_clip)
 
+
+func _movement_input() -> Vector2:
+	return Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+
+
+func _face_direction(direction: Vector2) -> StringName:
 	if direction.x != 0.0:
 		facing_direction = Vector3.LEFT if direction.x < 0.0 else Vector3.RIGHT
-		clip = &"walk_side"
 		idle_clip = &"side_idle"
 		sprite.flip_h = direction.x < 0.0
-	elif direction.y != 0.0:
+		return &"walk_side"
+	if direction.y != 0.0:
 		var moving_up: bool = direction.y < 0.0
 		facing_direction = Vector3.FORWARD if moving_up else Vector3.BACK
-		clip = &"walk_up" if moving_up else &"walk_down"
 		idle_clip = &"up_idle" if moving_up else &"idle"
 		sprite.flip_h = false
+		return &"walk_up" if moving_up else &"walk_down"
+	return idle_clip
 
+
+func _update_animation(direction: Vector2) -> void:
+	var clip: StringName = _face_direction(direction)
 	if sprite.animation != clip:
 		sprite.play(clip)

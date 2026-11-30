@@ -1,0 +1,315 @@
+[gd_scene format=3 uid="uid://b6ea2qvtweyrp"]
+
+[ext_resource type="Script" uid="uid://cuphcuq030hwi" path="res://mesh_bounds_collider.gd" id="1_tlcko"]
+[ext_resource type="MeshLibrary" uid="uid://jmbmk0mggffw" path="res://Tileset/Texture/grama_2x2.tres" id="2_yydu4"]
+[ext_resource type="Script" uid="uid://qsj6tublblyg" path="res://ground_follow_camera.gd" id="3_3qfou"]
+[ext_resource type="PackedScene" path="res://ui/interaction_message.tscn" id="6_vhibc"]
+[ext_resource type="PackedScene" uid="uid://bgt56n10t8v4" path="res://interactables/scene_door.tscn" id="8_lk48t"]
+[ext_resource type="Script" uid="uid://cpr52whr65cdh" path="res://character_body_3d.gd" id="9_ir64p"]
+[ext_resource type="Texture2D" uid="uid://xll3smerlutt" path="res://Animações sprites player/16x16 Idle-Sheet.png" id="10_riobv"]
+[ext_resource type="Texture2D" uid="uid://bcl3braa7bpox" path="res://Animações sprites player/16x16 Walk-Sheet.png" id="11_5r7g4"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h0dj0"]
+size = Vector3(24, 0.5, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk48t"]
+size = Vector3(24, 0.5, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auc41"]
+atlas = ExtResource("10_riobv")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltv3l"]
+atlas = ExtResource("10_riobv")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w30at"]
+atlas = ExtResource("10_riobv")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2eut3"]
+atlas = ExtResource("10_riobv")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rugew"]
+atlas = ExtResource("10_riobv")
+region = Rect2(0, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_no3ml"]
+atlas = ExtResource("10_riobv")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlgur"]
+atlas = ExtResource("10_riobv")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ahop"]
+atlas = ExtResource("10_riobv")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o68h1"]
+atlas = ExtResource("10_riobv")
+region = Rect2(0, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jsu5s"]
+atlas = ExtResource("10_riobv")
+region = Rect2(24, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mas88"]
+atlas = ExtResource("10_riobv")
+region = Rect2(48, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qpv4"]
+atlas = ExtResource("10_riobv")
+region = Rect2(72, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrjei"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5d3jg"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wan0n"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fw57"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(24, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00yci"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(48, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbd83"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(72, 48, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_log2u"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(24, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ke6xc"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(48, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4701"]
+atlas = ExtResource("11_5r7g4")
+region = Rect2(72, 96, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wsy0k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auc41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ltv3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w30at")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2eut3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rugew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_no3ml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlgur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ahop")
+}],
+"loop": 1,
+"name": &"side_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o68h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jsu5s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mas88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qpv4")
+}],
+"loop": 1,
+"name": &"up_idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrjei")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5d3jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wan0n")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6fw57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00yci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbd83")
+}],
+"loop": 1,
+"name": &"walk_side",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_log2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ke6xc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4701")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 6.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_apjix"]
+size = Vector3(0.46264648, 1, 0.54907227)
+
+[sub_resource type="BoxShape3D" id="Shape_wall"]
+size = Vector3(24, 2.4, 0.4)
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_3qfou"]
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_yydu4"]
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_tlcko"]
+
+[sub_resource type="BoxShape3D" id="Shape_front"]
+size = Vector3(24, 0.35, 0.08964844)
+
+[sub_resource type="PlaceholderMesh" id="PlaceholderMesh_iy3js"]
+
+[node name="Mapa" type="Node3D" unique_id=1749505359]
+
+[node name="chao" type="MeshInstance3D" parent="." unique_id=351821818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_h0dj0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="chao" unique_id=1343520434]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="chao/StaticBody3D" unique_id=427842880]
+shape = SubResource("BoxShape3D_lk48t")
+script = ExtResource("1_tlcko")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1240116641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+visible = false
+mesh_library = ExtResource("2_yydu4")
+cell_size = Vector3(2, 1, 2)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(65530, 65530, 8, 65530, 65531, 8, 65530, 65532, 8, 65530, 65533, 0, 65530, 65534, 8, 65530, 65535, 8, 65530, 0, 8, 65530, 1, 8, 65530, 2, 8, 65530, 3, 8, 65530, 4, 8, 65530, 5, 8, 65531, 65530, 13, 65531, 65531, 8, 65531, 65532, 8, 65531, 65533, 9, 65531, 65534, 8, 65531, 65535, 8, 65531, 0, 4, 65531, 1, 8, 65531, 2, 9, 65531, 3, 8, 65531, 4, 14, 65531, 5, 8, 65532, 65530, 8, 65532, 65531, 8, 65532, 65532, 8, 65532, 65533, 8, 65532, 65534, 8, 65532, 65535, 8, 65532, 0, 8, 65532, 1, 8, 65532, 2, 8, 65532, 3, 8, 65532, 4, 8, 65532, 5, 8, 65533, 65530, 8, 65533, 65531, 8, 65533, 65532, 8, 65533, 65533, 14, 65533, 65534, 8, 65533, 65535, 10, 65533, 0, 8, 65533, 1, 9, 65533, 2, 8, 65533, 3, 8, 65533, 4, 8, 65533, 5, 8, 65534, 65530, 0, 65534, 65531, 8, 65534, 65532, 16, 65534, 65533, 8, 65534, 65534, 8, 65534, 65535, 8, 65534, 0, 8, 65534, 1, 0, 65534, 2, 8, 65534, 3, 9, 65534, 4, 8, 65534, 5, 0, 65535, 65530, 8, 65535, 65531, 8, 65535, 65532, 9, 65535, 65533, 8, 65535, 65534, 8, 65535, 65535, 8, 65535, 0, 0, 65535, 1, 0, 65535, 2, 8, 65535, 3, 8, 65535, 4, 0, 65535, 5, 8, 0, 65530, 8, 0, 65531, 7, 0, 65532, 8, 0, 65533, 8, 0, 65534, 14, 0, 65535, 8, 0, 0, 8, 0, 1, 8, 0, 2, 2, 0, 3, 8, 0, 4, 8, 0, 5, 8, 1, 65530, 8, 1, 65531, 8, 1, 65532, 8, 1, 65533, 8, 1, 65534, 8, 1, 65535, 8, 1, 0, 8, 1, 1, 8, 1, 2, 8, 1, 3, 8, 1, 4, 16, 1, 5, 8, 2, 65530, 8, 2, 65531, 8, 2, 65532, 8, 2, 65533, 8, 2, 65534, 8, 2, 65535, 8, 2, 0, 0, 2, 1, 8, 2, 2, 8, 2, 3, 8, 2, 4, 8, 2, 5, 8, 3, 65530, 8, 3, 65531, 8, 3, 65532, 16, 3, 65533, 8, 3, 65534, 9, 3, 65535, 7, 3, 0, 8, 3, 1, 9, 3, 2, 8, 3, 3, 8, 3, 4, 8, 3, 5, 8, 4, 65530, 8, 4, 65531, 8, 4, 65532, 8, 4, 65533, 8, 4, 65534, 8, 4, 65535, 8, 4, 0, 0, 4, 1, 8, 4, 2, 8, 4, 3, 8, 4, 4, 13, 4, 5, 8, 5, 65530, 8, 5, 65531, 8, 5, 65532, 8, 5, 65533, 8, 5, 65534, 8, 5, 65535, 8, 5, 0, 8, 5, 1, 8, 5, 2, 8, 5, 3, 8, 5, 4, 8, 5, 5, 8)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=106879380 node_paths=PackedStringArray("target", "ground")]
+process_physics_priority = 1
+transform = Transform3D(1, 0, 0, 0, 0.7660444, 0.6427875, 0, -0.6427875, 0.7660444, 0, 10, 10)
+projection = 1
+current = true
+size = 8.505
+script = ExtResource("3_3qfou")
+target = NodePath("../Player/AnimatedSprite3D/CameraFocus")
+ground = NodePath("../chao")
+edge_behavior = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2088610037]
+transform = Transform3D(0.8660254, 0.43301272, -0.25, 0, 0.49999997, 0.86602545, 0.5, -0.75, 0.4330127, 0, 10, 0)
+
+[node name="InteractionMessage" parent="." unique_id=1753552619 instance=ExtResource("6_vhibc")]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=730072066 node_paths=PackedStringArray("dialogue_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 11.355358)
+script = ExtResource("9_ir64p")
+dialogue_box = NodePath("../InteractionMessage")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="Player" unique_id=1291529639]
+transform = Transform3D(1, 0, 0, 0, 1.33, 0, 0, 0, 1, 0, 0.4685402, 0)
+pixel_size = 0.05
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_wsy0k")
+animation = &"up_idle"
+autoplay = "idle"
+
+[node name="CameraFocus" type="Marker3D" parent="Player/AnimatedSprite3D" unique_id=1363882634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1393018592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0052490234, 0.17956543, -0.009155273)
+shape = SubResource("BoxShape3D_apjix")
+debug_color = Color(18.892157, 0, 0, 1)
+
+[node name="Walls" type="StaticBody3D" parent="." unique_id=68332184]
+
+[node name="North" type="CollisionShape3D" parent="Walls" unique_id=231195506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -10)
+shape = SubResource("Shape_wall")
+
+[node name="Masonry" type="MeshInstance3D" parent="Walls/North" unique_id=863076351]
+mesh = SubResource("PlaceholderMesh_3qfou")
+
+[node name="West" type="CollisionShape3D" parent="Walls" unique_id=1480385961]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -12, 1.2, 0)
+shape = SubResource("Shape_wall")
+
+[node name="Masonry" type="MeshInstance3D" parent="Walls/West" unique_id=1581297838]
+mesh = SubResource("PlaceholderMesh_yydu4")
+
+[node name="East" type="CollisionShape3D" parent="Walls" unique_id=1823437755]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 12, 1.2, 0)
+shape = SubResource("Shape_wall")
+
+[node name="Masonry" type="MeshInstance3D" parent="Walls/East" unique_id=1334151351]
+mesh = SubResource("PlaceholderMesh_tlcko")
+
+[node name="South" type="CollisionShape3D" parent="Walls" unique_id=862535418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 12.135637)
+shape = SubResource("Shape_front")
+
+[node name="Masonry" type="MeshInstance3D" parent="Walls/South" unique_id=1673891654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1939497)
+mesh = SubResource("PlaceholderMesh_iy3js")
+
+[node name="Door" parent="Walls/South" unique_id=741565232 instance=ExtResource("8_lk48t")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.33741313, -0.175, -0.04482422)
+destination_scene = "uid://d2wm6kdmx1gs3"
+destination_arrival = &"HouseArrival"
+
+[node name="InteriorArrival" type="Marker3D" parent="Walls/South/Door" unique_id=1305150267]
+unique_name_in_owner = true
+position = Vector3(0, 0.3, 1.05)

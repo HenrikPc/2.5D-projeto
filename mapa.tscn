@@ -11,11 +11,13 @@
 [ext_resource type="PackedScene" path="res://interactables/trail_sign.tscn" id="8_sign"]
 [ext_resource type="PackedScene" path="res://ui/interaction_message.tscn" id="9_message"]
 [ext_resource type="Texture2D" uid="uid://dk3dyereod0pv" path="res://Sprites/veiosprite.png" id="10_2eut3"]
+[ext_resource type="PackedScene" uid="uid://djhtbgc7eeksg" path="res://models/houses.tscn" id="12_o68h1"]
+[ext_resource type="PackedScene" path="res://interactables/scene_door.tscn" id="13_door"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_h0dj0"]
 size = Vector3(24, 0.5, 24)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_o68h1"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_6fw57"]
 size = Vector3(24, 0.5, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0dj0"]
@@ -204,6 +206,9 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_apjix"]
 size = Vector3(0.46264648, 1, 0.54907227)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wsy0k"]
+size = Vector3(4.7900085, 2.7072754, 4.68219)
+
 [node name="Mapa" type="Node3D" unique_id=1749505359]
 
 [node name="chao" type="MeshInstance3D" parent="." unique_id=351821818]
@@ -213,7 +218,7 @@ mesh = SubResource("BoxMesh_h0dj0")
 [node name="StaticBody3D" type="StaticBody3D" parent="chao" unique_id=1343520434]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="chao/StaticBody3D" unique_id=427842880]
-shape = SubResource("BoxShape3D_o68h1")
+shape = SubResource("BoxShape3D_6fw57")
 script = ExtResource("3_collider")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1240116641]
@@ -466,3 +471,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0052490234, 0.17956543, -0.009155273)
 shape = SubResource("BoxShape3D_apjix")
 debug_color = Color(18.892157, 0, 0, 1)
+
+[node name="house" parent="." unique_id=1794181114 instance=ExtResource("12_o68h1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3, 0, 9)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="house" unique_id=165801999]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="house/StaticBody3D" unique_id=1833882463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.804321, 1.6781006, -3.93826)
+shape = SubResource("BoxShape3D_wsy0k")
+debug_color = Color(0.9647059, 0.07058824, 0, 1)
+
+[node name="Door" parent="house" unique_id=744924613 instance=ExtResource("13_door")]
+transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 15.409317, 0, -3.911665)
+destination_scene = "uid://b6ea2qvtweyrp"
+destination_arrival = &"InteriorArrival"
+
+[node name="HouseArrival" type="Marker3D" parent="house/Door"]
+unique_name_in_owner = true
+position = Vector3(0, 0.4, 1.05)

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bgt56n10t8v4"]
+
+[ext_resource type="Script" uid="uid://cwmvnbqt3mk8q" path="res://interactables/scene_door.gd" id="1_door"]
+
+[sub_resource type="BoxShape3D" id="Threshold"]
+size = Vector3(0.85, 1.5, 0.12)
+
+[node name="Door" type="Area3D" unique_id=431031857]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_door")
+
+[node name="Threshold" type="CollisionShape3D" parent="." unique_id=895093495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Threshold")
+debug_color = Color(0.9372549, 0, 0, 1)
