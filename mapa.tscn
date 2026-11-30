@@ -7,18 +7,24 @@
 [ext_resource type="Texture2D" uid="uid://bcl3braa7bpox" path="res://Animações sprites player/16x16 Walk-Sheet.png" id="3_q8ihy"]
 [ext_resource type="PackedScene" path="res://models/tree.tscn" id="6_wan0n"]
 [ext_resource type="Script" uid="uid://qsj6tublblyg" path="res://ground_follow_camera.gd" id="7_camera"]
-[ext_resource type="Script" uid="uid://du8qsncr50t4g" path="res://interactables/trail_sign.gd" id="8_rugew"]
+[ext_resource type="Script" uid="uid://1pl8631dh463" path="res://interactables/conditional_npc_dialogue.gd" id="8_rugew"]
 [ext_resource type="PackedScene" path="res://interactables/trail_sign.tscn" id="8_sign"]
 [ext_resource type="PackedScene" path="res://ui/interaction_message.tscn" id="9_message"]
 [ext_resource type="Texture2D" uid="uid://dk3dyereod0pv" path="res://Sprites/veiosprite.png" id="10_2eut3"]
 [ext_resource type="PackedScene" uid="uid://djhtbgc7eeksg" path="res://models/houses.tscn" id="12_o68h1"]
-[ext_resource type="PackedScene" path="res://interactables/scene_door.tscn" id="13_door"]
+[ext_resource type="PackedScene" uid="uid://bgt56n10t8v4" path="res://interactables/scene_door.tscn" id="13_door"]
+[ext_resource type="Script" uid="uid://b0uyvvtpv3ko5" path="res://dialogue/conditions/dialogue_condition.gd" id="14_condition"]
+[ext_resource type="Resource" uid="uid://dyk2kebbndi86" path="res://dialogue/conditions/visited_house.tres" id="15_visited_house"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_h0dj0"]
 size = Vector3(24, 0.5, 24)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6fw57"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbd83"]
 size = Vector3(24, 0.5, 24)
+
+[sub_resource type="Resource" id="Resource_log2u"]
+script = ExtResource("14_condition")
+metadata/_custom_type_script = "uid://b0uyvvtpv3ko5"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h0dj0"]
 size = Vector3(0.14962769, 0.14379883, 0.054260254)
@@ -218,7 +224,7 @@ mesh = SubResource("BoxMesh_h0dj0")
 [node name="StaticBody3D" type="StaticBody3D" parent="chao" unique_id=1343520434]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="chao/StaticBody3D" unique_id=427842880]
-shape = SubResource("BoxShape3D_6fw57")
+shape = SubResource("BoxShape3D_tbd83")
 script = ExtResource("3_collider")
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1240116641]
@@ -440,8 +446,9 @@ texture = ExtResource("10_2eut3")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="npc" unique_id=1060646457]
 script = ExtResource("8_rugew")
-message = "Hello Friend!"
-additional_pages = PackedStringArray("Enter the house, friend.")
+default_pages = PackedStringArray("Hello Friend!", "Enter the house, friend.")
+conditions = Array[ExtResource("14_condition")]([ExtResource("15_visited_house"), SubResource("Resource_log2u")])
+alternate_pages = PackedStringArray("Welcome back! What did you think of the house?")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="npc/StaticBody3D" unique_id=776073498]
 transform = Transform3D(1, 0, 0, 0, 0.9999993, 0, 0, 0, 1, -0.0058135986, -0.038940437, 0.0026550293)
@@ -488,6 +495,6 @@ transform = Transform3D(7.54979e-08, 0, -1, 0, 1, 0, 1, 0, 7.54979e-08, 15.40931
 destination_scene = "uid://b6ea2qvtweyrp"
 destination_arrival = &"InteriorArrival"
 
-[node name="HouseArrival" type="Marker3D" parent="house/Door"]
+[node name="HouseArrival" type="Marker3D" parent="house/Door" unique_id=2084828022]
 unique_name_in_owner = true
-position = Vector3(0, 0.4, 1.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1.05)

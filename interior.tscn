@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b6ea2qvtweyrp"]
 
+[ext_resource type="Script" path="res://interior.gd" id="12_house_visit"]
 [ext_resource type="Script" uid="uid://cuphcuq030hwi" path="res://mesh_bounds_collider.gd" id="1_tlcko"]
 [ext_resource type="MeshLibrary" uid="uid://jmbmk0mggffw" path="res://Tileset/Texture/grama_2x2.tres" id="2_yydu4"]
 [ext_resource type="Script" uid="uid://qsj6tublblyg" path="res://ground_follow_camera.gd" id="3_3qfou"]
@@ -213,6 +214,7 @@ size = Vector3(24, 0.35, 0.08964844)
 [sub_resource type="PlaceholderMesh" id="PlaceholderMesh_iy3js"]
 
 [node name="Mapa" type="Node3D" unique_id=1749505359]
+script = ExtResource("12_house_visit")
 
 [node name="chao" type="MeshInstance3D" parent="." unique_id=351821818]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)

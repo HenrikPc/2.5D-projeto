@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialogueCondition" format=3 uid="uid://dyk2kebbndi86"]
+
+[ext_resource type="Script" uid="uid://b0uyvvtpv3ko5" path="res://dialogue/conditions/dialogue_condition.gd" id="1_condition"]
+
+[resource]
+resource_name = "Visited House"
+script = ExtResource("1_condition")
